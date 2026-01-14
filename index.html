@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Intro to FeatureLayer | Sample | ArcGIS Maps SDK for JavaScript</title>
+
+    <!-- Load Calcite components from CDN -->
+    <script type="module" src="https://js.arcgis.com/calcite-components/3.3.3/calcite.esm.js"></script>
+
+    <!-- Load the ArcGIS Maps SDK for JavaScript from CDN -->
+    <script src="https://js.arcgis.com/4.34/"></script>
+
+    <!-- Load Map components from CDN-->
+    <script type="module" src="https://js.arcgis.com/4.34/map-components/"></script>
+
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <arcgis-map basemap="hybrid">
+      <arcgis-zoom slot="top-left"></arcgis-zoom>
+    </arcgis-map>
+
+    <script type="module">
+        
+        const [
+          FeatureLayer,
+          CSVLayer,
+          GeoJSONLayer
+        ] = await $arcgis.import([
+          "@arcgis/core/layers/FeatureLayer.js",
+          "@arcgis/core/layers/CSVLayer.js",
+          "@arcgis/core/layers/GeoJSONLayer.js"
+        ]);
+
+        const viewElement = document.querySelector("arcgis-map");
+        await viewElement.viewOnReady(); // Wait for the properties to be ready.
+
+        const layers = [
+          // Feature layers
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NOAA_METAR_current_wind_speed_direction_v1/FeatureServer/0",
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NOAA_METAR_current_wind_speed_direction_v1/FeatureServer/1",
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Alternate_Fuel/FeatureServer/0",
+          },
+          {
+            type: "featureLayer",
+            url: "https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/Landscape_Trees/FeatureServer/0",
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/USA_Wildfires_v1/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/USA_Wildfires_v1/FeatureServer/1"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NOAA_storm_reports_v1/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NOAA_storm_reports_v1/FeatureServer/1"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NOAA_storm_reports_v1/FeatureServer/2"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NOAA_storm_reports_v1/FeatureServer/3"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NOAA_storm_reports_v1/FeatureServer/4"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Satellite_VIIRS_Thermal_Hotspots_and_Fire_Activity/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/MODIS_Thermal_v1/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/MODIS_Thermal_v1/FeatureServer/1"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NDGD_SmokeForecast_v1/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/US_Drought_Intensity_v1/FeatureServer/3/"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Live_Stream_Gauges_v1/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Air_Quality_PM25_Latest_Results/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Air_Quality_PM25_Latest_Results/FeatureServer/1"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Air_Quality_PM25_Latest_Results/FeatureServer/2"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Census_2020_Redistricting_Blocks/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/Schutzgebiete/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/Schutzgebiete/FeatureServer/1"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/Schutzgebiete/FeatureServer/2"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/Schutzgebiete/FeatureServer/3"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/Schutzgebiete/FeatureServer/4"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/Schutzgebiete/FeatureServer/5"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/Schutzgebiete/FeatureServer/6"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NDFD_WindForecast_v1/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NDFD_WindForecast_v1/FeatureServer/1"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NDFD_WindForecast_v1/FeatureServer/2"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NDFD_WindForecast_v1/FeatureServer/3"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NDFD_WindForecast_v1/FeatureServer/4"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NDFD_WindForecast_v1/FeatureServer/5"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NDFD_WindForecast_v1/FeatureServer/6"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Recent_Hurricanes_v1/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Recent_Hurricanes_v1/FeatureServer/1"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Recent_Hurricanes_v1/FeatureServer/2"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NDFD_Precipitation_v1/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NDFD_Precipitation_v1/FeatureServer/1"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NDFD_Precipitation_v1/FeatureServer/2"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NDFD_WindGust_v1/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/BLS_Monthly_Unemployment_Current_14_Months/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/BLS_Monthly_Unemployment_Current_14_Months/FeatureServer/1"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/BLS_Monthly_Unemployment_Current_14_Months/FeatureServer/2"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NOAA_short_term_warnings_v1/FeatureServer/0"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NOAA_short_term_warnings_v1/FeatureServer/1"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NOAA_short_term_warnings_v1/FeatureServer/2"
+          },
+          {
+            type: "featureLayer",
+            url: "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NOAA_short_term_warnings_v1/FeatureServer/3"
+          },
+
+
+          // CSV layers
+          {
+            type: "csvLayer",
+            url: "https://developers.arcgis.com/javascript/latest/sample-code/layers-csv/live/earthquakes.csv",
+          },
+
+          // GeoJSON layers
+          {
+            type: "geojsonLayer",
+            url: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_month.geojson",
+          },
+          {
+            type: "geojsonLayer",
+            url: "https://earthquake.usgs.gov/fdsnws/event/1/query",
+          }
+
+          
+
+
+
+        ];
+
+        console.log("#layers = ", layers.length)
+        // Configure the renderer to alter the symbol style, size breaks, and legend.
+        layers.forEach(e => {
+          switch(e.type){
+            case "featureLayer":
+              viewElement.map.add(new FeatureLayer({url: e.url})); 
+              break;
+
+            case "csvLayer":
+              viewElement.map.add(new CSVLayer({url: e.url})); 
+              break;
+
+            case "geoLayer":
+              viewElement.map.add(new GeoJSONLayer({url: e.url}));
+
+          }
+        })
+
+            
+
+            
+
+        // Constrain navigation to the layer's full extent.
+
+    </script>
+  </body>
+</html>
